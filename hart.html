@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Text Animation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #050505;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    .heart-container {
+      position: relative;
+      width: 500px;
+      height: 500px;
+    }
+
+    .main-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: red;
+      font-size: 1rem;
+      font-weight: bold;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      z-index: 10;
+    }
+
+    .small-text {
+      position: absolute;
+      color: #ff3344;
+      font-size: 11px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #ff3344, 0 0 10px #ff3344;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-container" id="heart">
+    <div class="main-text">Love you</div>
+  </div>
+
+  <script>
+    const heartContainer = document.getElementById('heart');
+    const textToRepeat = 'I love you';
+    const totalTexts = 350;
+
+    for (let i = 0; i < totalTexts; i++) {
+      const angle = (i / totalTexts) * Math.PI * 2;
+
+      const x = 16 * Math.pow(Math.sin(angle), 3);
+      const y = 13 * Math.cos(angle)
+        - 5 * Math.cos(2 * angle)
+        - 2 * Math.cos(3 * angle)
+        - Math.cos(4 * angle);
+
+      const posX = 250 + x * 12 + (Math.random() * 15 - 7.5);
+      const posY = 230 - y * 12 + (Math.random() * 15 - 7.5);
+
+      const span = document.createElement('span');
+      span.classList.add('small-text');
+      span.innerText = textToRepeat;
+      span.style.left = `${posX}px`;
+      span.style.top = `${posY}px`;
+      span.style.animationDelay = `${Math.random() * 2}s`;
+
+      heartContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
+
